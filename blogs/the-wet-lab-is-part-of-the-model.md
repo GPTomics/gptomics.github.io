@@ -2,11 +2,9 @@
 
 ## AI can predict biology, but biology still decides what’s real
 
-If you haven’t been sleeping under a rock, then you’ve at least heard that AI can design drugs. This is exciting because the models are helpful, make things clear for us, and can spot things that you and I would probably miss after 4 coffees and looking at your work at 8 pm all slumped in your computer chair (but still want to sit there because sitting there means you’re still doing work…but you know you’re not 😉). I genuinely appreciate AI because it lets me spend less time on the grunt work of finding possibilities and more time on deciding which experiment is actually worth running. Like my brain kicking in and saying, “Wait, they need different transfection methods, can that inherently create bias?”
+Yes, AI can design drugs. This is exciting because the models are helpful, make things clear for us, and can spot things that you and I would probably miss after 4 coffees and looking at your work at 8 pm all slumped in your computer chair (but still want to sit there because sitting there means you’re still doing work…but you know you’re not 😉). I genuinely appreciate AI because it lets me spend less time on the grunt work of finding possibilities and more time on deciding which experiment is actually worth running. Like my brain kicking in and saying, “Wait, they need different transfection methods, can that inherently create bias?”
 
-My main point is that AI can make predictions, but **eventually those predictions have to meet real biology in an experiment**. Of course, I’d love a robot to run the experiment because it would save time and energy, and maybe one day the whole process will be automated. But in this process the cells still get the final vote. That may sound obvious, but it is an important piece I think is slowly being overlooked.
-
-It’s like when you grow up and you ask your mom for advice and she says, well, you should do this, or maybe you should take this class, or this job would be better. But guess what? That was all based on her experience and predictions based on knowledge she possessed and info you fed her about the current situation and that was applied to a new future scenario. But what determines what happens after that? Me, Bianca, the person doing life.
+So, AI can make predictions, but **eventually those predictions have to meet real biology in an experiment**. Of course, I’d love a robot to run the experiment because it would save time and energy, and maybe one day the whole process will be automated. But in this process the cells still get the final vote. That may sound obvious, but it is an important piece I think is slowly being overlooked.
 
 The same principle applies to science. I consult AI; it predicts stuff, but then Bianca or a robot needs to test that prediction in biology. AI may eventually design and even execute the experiments for me, but it still needs biology to give answers back.
 
@@ -30,25 +28,27 @@ Imagine this, you get a pile of RNA molecules you want to test in cells, and you
 
 6.  Is the reporter itself biasing the readout?
 
-The AI can only see what we choose to measure and give it. But I, the scientist, must decide what that value means and what you can’t say with it. This is why experimental work can’t just be treated as a “validation step” at the end of a model’s pipeline. The experiment has to be part of the system’s intelligence.
+The AI can only see what we choose to measure and give it. But I, the scientist, must decide what that value means and what you can/cannot say about it. This is why experimental work can’t just be treated as a “validation step” at the end of a model’s pipeline. The experiment has to be part of the system’s intelligence.
 
 ## Models only see what the assay lets them see
 
 I had a Mustang once and kept hearing these weird sounds on the highway. I took it to the mechanic. They hooked it up to a diagnostic computer and they said there’s nothing wrong. But I knew the car wasn’t fine. The scanner only measures problems the car’s sensors are designed to detect. That noise could be something wearing down without ever triggering a “code” in the car’s computer.
 
-The same principle applies to assays. Every decision in a biological data set you get was shaped by human decisions. For example, I chose the cell type, dose, time point, what to measure, which controls, how to get a successful result. You get a window into the biology, but I created a window that isn’t complete.
+The same principle applies to assays. Every decision in a biological data set you get was shaped by human decisions. For example, I chose the cell type, dose, time point, what to measure, which controls, and how to get a successful result. You get a window into biology, but I created a window that isn’t quite complete.
 
 If an experiment measures only protein expression, the model may learn which sequences produce the strongest signal under those conditions. It may not learn which sequences cause excessive innate immune activation, reduce cell viability or lose expression after twenty-four hours.
 
-The data isn’t bad, but AI can only learn from what the experiment actually measures. If my experiment missed something or there’s a problem, the AI could learn those problems too. **Being good at predicting an assay doesn’t always mean being good at predicting real human biology.**
+The data isn’t bad, but AI can only learn from what the experiment actually measures. If my experiment missed something or there’s a problem, and those results get fed back into the system, the AI could learn that problem too. **Being good at predicting an assay doesn’t always mean being good at predicting real human biology.**
 
 It’s like trying to figure out what’s going on in the neighborhood but you only put a camera into the window of one person’s home and draw conclusions from what you see.
 
 ## The goal isn’t just more data
 
-We could probably agree that most people, when trying to answer a question, say, “Well, we need more data.” We don’t just need more data, though; **we need better data**. We need clarity and that’s the challenge. And probably the hardest assays to run are the assays that can separate competing explanations like, if a therapy fails, was it unstable? Did it even enter the cell? (another funny moment, people thinking they can just throw anything on a cell, and it will be taken up 😂) Was translation blocked? Was the protein degraded? Or did my assay just miss the real signal?
+We could probably agree that most people, when trying to answer a question, say, “Well, we need more data.” We don’t just need more data, though; **we need better data**. We need clarity and that’s the challenge. And probably the hardest assays to run are the assays that can separate competing explanations like, if a therapy fails, was it unstable? Did it even enter the cell? Was translation blocked? Was the protein degraded? Or did my assay just miss the real signal?
 
 So, the point here is that AI can help me decide what to test next, but **it can’t rescue an experiment that was never designed to answer the why.**
+
+And just to be clear, all the questions I asked about the experiment, doesn’t mean we’d have to test every possible explanation before moving things forward. I know we’d get nothing done. I’d prioritize the experiments where the result could actually change a program decision. For example, I’d define the acceptable variability in an assay, clearly separate out the controls, check cell viability and make sure the replicates are tight. This is so we have a strong base and once the assay consistently meets those criteria, it can then enter the automated loop, where the wet-lab and comp bio teams can use each round of data to decide what’s solid or not and then what to test next.
 
 ## But AI can speed everything up, right?
 
@@ -104,16 +104,13 @@ So, when I say that a good assay does not just test a hypothesis, it shapes what
 
 ## The wet lab is part of the model
 
-Think of AI drug discovery as a loop where everything depends on everything else. For example, the AI will suggest what to test and then you run the experiment to test it and the result can be fed back into AI to teach it what to try next. However, this loop is only as good as what information you feed back into it. And I think one of the worst things is when the data gives inconsistent results: AI can mistake random noise for something important. So, the real point is that we have to make sure that we have smart AI, good experiments and that the AI and experiments are constantly learning from each other.
+Think of AI drug discovery as a loop where everything depends on everything else. For example, the AI will suggest what to test and then you run the experiment to test it and the result can be fed back into the AI to teach it what to try next. However, this loop is only as good as what information you feed back into it. And I think one of the worst things is when the data gives inconsistent results: AI can mistake random noise for something important. So, the real point is that we have to make sure that we have smart AI, good experiments and that the AI and experiments are constantly learning from each other.
 
 So, the real power isn’t just having really smart AI or really good experiments. It’s making sure the AI and the biology are constantly learning from each other.
 
 Ideally, it looks like this:
 
-AI says, “Based on what I know, I think these 10 molecules are worth testing.”
-The lab tests them.
-Biology says, “Actually, \#7 worked really well. \#2 was toxic. \#4 did nothing.”
-AI learns from those results and makes a smarter next guess.
+AI says, “Based on what I know, I think these 10 molecules are worth testing.” The lab tests them. Biology says, “Actually, \#7 worked really well. \#2 was toxic. \#4 did nothing.” AI learns from those results and makes a smarter next guess.
 
 If this isn’t hitting home, just remember the Jurassic Park scene and it gives the whole lesson.
 
