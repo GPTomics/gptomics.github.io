@@ -11,13 +11,11 @@
   let strands;
   let mask;
   let reveal;
+  let revealLayers;
   let outline;
-  let fadeFilter;
-  let fadeBlur;
   let paths;
   let motion = null;
   let spacing = 0;
-  let revealInset = 0;
   let width = 0;
   let height = 0;
   let route = [];
@@ -69,19 +67,14 @@
     spacing = perimeter / windowCount;
     const windowLength = Math.min(240, spacing * .45);
     const fadeLength = windowLength / 3;
-    const sigma = fadeLength / 6;
-    revealInset = fadeLength / 2;
-    const length = windowLength - fadeLength;
     outline.setAttribute('pathLength', perimeter);
-    reveal.setAttribute('stroke-dasharray', `${length} ${spacing - length}`);
-    reveal.setAttribute('stroke-width', 18 + 8 * sigma);
-    reveal.setAttribute('stroke-dashoffset', -revealInset);
-    fadeBlur.setAttribute('stdDeviation', sigma);
-    const padding = 18 + 8 * sigma;
-    fadeFilter.setAttribute('x', -padding);
-    fadeFilter.setAttribute('y', -padding);
-    fadeFilter.setAttribute('width', width + 2 * padding);
-    fadeFilter.setAttribute('height', height + 2 * padding);
+    revealLayers.forEach((layer, i) => {
+      const inset = fadeLength * i / (revealLayers.length - 1);
+      const length = windowLength - 2 * inset;
+      // The initial empty dash shifts this layer's start along the route.
+      // Every layer inherits the same single animated dash offset.
+      layer.setAttribute('stroke-dasharray', `0 ${inset} ${length} ${spacing - inset - length}`);
+    });
     drawHelix();
     startMotion();
   }
@@ -165,8 +158,8 @@
     // The browser samples one mask animation at its native refresh rate.
     // There are no JavaScript callbacks or attribute changes on each frame.
     motion = reveal.animate([
-      {strokeDashoffset:String(-revealInset)},
-      {strokeDashoffset:String(-revealInset - spacing)}
+      {strokeDashoffset:'0'},
+      {strokeDashoffset:String(-spacing)}
     ], {duration:spacing / .072, iterations:Infinity, easing:'linear'});
     motion.currentTime = elapsed || 0;
     updateMotion();
@@ -197,19 +190,27 @@
     outline = document.createElementNS(ns, 'path');
     outline.setAttribute('id', 'dna-hover-outline');
     defs.append(outline);
-    // Soften only the reveal mask; the stationary DNA remains sharp.
-    // One continuous fade replaces the 32 overlapping stepped masks.
-    fadeFilter = document.createElementNS(ns, 'filter');
-    fadeFilter.setAttribute('id', 'dna-hover-fade');
-    fadeFilter.setAttribute('filterUnits', 'userSpaceOnUse');
-    fadeBlur = document.createElementNS(ns, 'feGaussianBlur');
-    fadeFilter.append(fadeBlur);
-    defs.append(fadeFilter);
-    reveal = document.createElementNS(ns, 'use');
-    reveal.setAttribute('href', '#dna-hover-outline');
+    // Fade along arc length, never across the corner. A narrow ribbon stays
+    // inside the bend, while nested dashes build the soft brightness ramp.
+    // One native animation moves the parent group's inherited dash offset.
+    reveal = document.createElementNS(ns, 'g');
     reveal.setAttribute('fill', 'none');
     reveal.setAttribute('stroke', 'white');
-    reveal.setAttribute('filter', 'url(#dna-hover-fade)');
+    reveal.setAttribute('stroke-width', 18);
+    reveal.setAttribute('stroke-linecap', 'butt');
+    revealLayers = [];
+    let previousBrightness = 0;
+    const fadeSteps = 64;
+    for (let i = 0; i < fadeSteps; i++) {
+      const layer = document.createElementNS(ns, 'use');
+      const t = (i + 1) / fadeSteps;
+      const brightness = t * t * (3 - 2 * t);
+      layer.setAttribute('href', '#dna-hover-outline');
+      layer.setAttribute('stroke-opacity', (brightness - previousBrightness) / (1 - previousBrightness));
+      reveal.append(layer);
+      revealLayers.push(layer);
+      previousBrightness = brightness;
+    }
     mask.append(reveal);
     defs.append(mask);
     svg.append(defs);
