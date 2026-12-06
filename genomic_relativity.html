@@ -168,15 +168,22 @@
     .essays-copy{margin:0 0 10px; color:var(--muted); font-size:15px; line-height:1.7}
     .essay-list{display:flex; flex-direction:column}
     .essay{
+      position:relative;
       display:block;
       padding:22px 0;
       border-bottom:1px solid var(--border);
-      border-left:3px solid transparent;
-      transition:padding .15s ease,border-left-color .15s ease;
       color:inherit;
     }
-    a.essay:hover{padding-left:8px; border-left-color:var(--spark); text-decoration:none}
+    a.essay:hover{text-decoration:none}
     a.essay:hover h3{color:var(--brand)}
+    .hover-helix{
+      position:absolute;
+      inset:-8px -14px;
+      width:calc(100% + 28px);
+      height:calc(100% + 16px);
+      pointer-events:none;
+      overflow:visible;
+    }
     .essay-meta{
       font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
       font-size:12px;
@@ -271,6 +278,8 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+
+  <script src="resources/hover-helix.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WC0W8D6J20"></script>

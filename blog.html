@@ -135,16 +135,23 @@
 
     .post-list{display:flex; flex-direction:column; gap:0}
     .post-item{
+      position:relative;
       display:block;
       padding:22px 0;
       border-bottom:1px solid var(--border);
-      border-left: 3px solid transparent;
-      transition: padding .15s ease, border-left-color .15s ease;
       color: inherit;
     }
     .post-item:last-child{border-bottom:none}
-    .post-item:hover{padding-left:8px; border-left-color: var(--spark); text-decoration:none}
+    .post-item:hover{text-decoration:none}
     .post-item:hover h2{color: var(--brand)}
+    .hover-helix{
+      position:absolute;
+      inset:-8px -14px;
+      width:calc(100% + 28px);
+      height:calc(100% + 16px);
+      pointer-events:none;
+      overflow:visible;
+    }
     .post-item .date{
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size:13px;
@@ -296,6 +303,8 @@
 
     renderList();
   </script>
+
+  <script src="resources/hover-helix.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WC0W8D6J20"></script>
